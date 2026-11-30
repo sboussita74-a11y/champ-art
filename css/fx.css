@@ -1,0 +1,36 @@
+/* CHAMP ART — fx.css : note « décor », envol de la bouteille vers le panier, bouton son */
+
+/* Distinction décor / produit */
+.decor-note { display: flex; gap: .6rem; align-items: flex-start; max-width: 32rem; font-size: .8rem; line-height: 1.5; font-style: italic; opacity: .82; }
+.decor-note::before { content: "✦"; flex: none; margin-top: .05rem; font-style: normal; color: var(--or); }
+.mx-copy .decor-note { color: rgba(243, 232, 215, .88); } .mx-copy .decor-note::before { color: var(--or-clair); }
+.mx-gest__intro { max-width: 36rem; color: var(--encre-douce); font-style: italic; }
+.mx-st figcaption small { display: inline-block; margin-left: .55rem; padding: .08rem .45rem; border: 1px solid rgba(216, 186, 124, .55); border-radius: 99px; font-family: var(--f-text); font-style: normal; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--or-clair); vertical-align: .22em; }
+.cx-intro .decor-note { color: var(--encre-douce); }
+
+/* Envol de la bouteille vers le panier */
+.fly, .fly-ghost { position: fixed; left: 0; top: 0; z-index: 1200; pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; border-radius: 999px 999px 6px 6px; }
+.fly { overflow: hidden; border: 1px solid var(--or); background: #1b0a0d; box-shadow: 0 .9rem 1.8rem -.4rem rgba(20, 6, 8, .55), 0 0 0 .18rem rgba(243, 232, 215, .55); }
+.fly img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fly-ghost { border: 1px solid rgba(216, 186, 124, .85); background: linear-gradient(160deg, rgba(243, 214, 160, .55), rgba(184, 137, 74, .1)); }
+.fly-ring { position: fixed; z-index: 1200; pointer-events: none; width: 1.6rem; aspect-ratio: 1; margin: -.8rem 0 0 -.8rem; border: 1.5px solid var(--or-clair); border-radius: 50%; box-shadow: 0 0 .9rem rgba(216, 186, 124, .55); }
+.fly-spark { position: fixed; z-index: 1200; pointer-events: none; width: .32rem; aspect-ratio: 1; margin: -.16rem 0 0 -.16rem; border-radius: 50%; background: #FFF1C9; box-shadow: 0 0 .5rem 1px rgba(243, 214, 160, .9); }
+.top__side a.is-catch { animation: catch .55s var(--ease); }
+@keyframes catch { 0% { transform: scale(1); } 28% { transform: scale(1.14) rotate(-3deg); } 60% { transform: scale(.97) rotate(1.5deg); } 100% { transform: scale(1); } }
+
+/* Bouton son */
+.top__snd { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; color: var(--creme); border-radius: 50%; transition: color .3s, background-color .3s; }
+.top__snd:hover, .top__snd:focus-visible { color: var(--or-clair); background: rgba(216, 186, 124, .14); }
+.top__snd svg { width: 1.15rem; height: 1.15rem; overflow: visible; }
+.top__snd .snd-w { transition: opacity .3s; }
+.top__snd .snd-x { opacity: 0; transition: opacity .3s; }
+.top__snd[aria-pressed="false"] .snd-w { opacity: 0; }
+.top__snd[aria-pressed="false"] .snd-x { opacity: 1; }
+.top__snd[aria-pressed="false"] { color: rgba(243, 232, 215, .55); }
+/* Sur téléphone, la colonne droite est trop étroite : l'interrupteur vit dans le menu */
+@media (max-width: 520px) { .top__side--r li:last-child, .top__side .top__snd { display: none; } }
+.menu__snd { display: inline-flex; align-items: center; gap: .7rem; padding: .55rem 0; color: var(--or-clair); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+.menu__snd svg { width: 1.2rem; height: 1.2rem; overflow: visible; }
+.menu__snd[aria-pressed="false"] .snd-w { opacity: 0; } .menu__snd .snd-x { opacity: 0; } .menu__snd[aria-pressed="false"] .snd-x { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .top__side a.is-catch { animation: none; } }

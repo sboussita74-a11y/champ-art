@@ -1,0 +1,141 @@
+/* CHAMP ART — meteore.css
+   Page Météore : scène d'accueil (anneau, comètes), trajectoire pilotée par le défilement,
+   trois gestes, pose sur l'eau, atelier du geste. Chargé après views.css. */
+
+/* ---------- Scène d'accueil ---------- */
+.mx-stage { grid-column: 2; grid-row: 1; position: relative; z-index: 2; display: grid; place-items: center; }
+.mx-stage .mx-bottle { grid-column: auto; grid-row: auto; }
+.mx-ring { position: absolute; z-index: 0; left: 50%; top: 50%; width: min(56rem, 150%); aspect-ratio: 1; translate: -50% -50%; color: var(--or-clair); pointer-events: none; overflow: visible; opacity: .8; }
+.mx-ring text { font: italic 400 15.5px var(--f-display); letter-spacing: .2em; fill: currentColor; }
+.mx-ring__t { transform-origin: 200px 200px; }
+.js .mx-ring__t { animation: mxSpin 90s linear infinite; }
+@keyframes mxSpin { to { transform: rotate(360deg); } }
+
+.mx-comets { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.mx-comets i { position: absolute; width: clamp(12rem, 24vw, 26rem); height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(to right, #fff6dc 0, var(--or-clair) 6%, rgba(216, 186, 124, .35) 40%, transparent 100%); box-shadow: 0 0 12px 1px rgba(216, 186, 124, .55); transform: translate3d(0, 0, 0) rotate(-27deg); }
+.mx-comets i:nth-child(1) { top: 6%; right: -6%; }
+.mx-comets i:nth-child(2) { top: 34%; right: -10%; width: clamp(8rem, 15vw, 17rem); height: 1.5px; }
+.mx-comets i:nth-child(3) { top: -4%; right: 22%; width: clamp(9rem, 18vw, 20rem); }
+.js .mx-comets i { animation: mxComet 11s linear infinite; }
+.js .mx-comets i:nth-child(2) { animation-delay: 4.2s; animation-duration: 13s; }
+.js .mx-comets i:nth-child(3) { animation-delay: 8.4s; animation-duration: 12s; }
+@keyframes mxComet {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-27deg); }
+  3% { opacity: 1; }
+  15% { opacity: 1; }
+  22%, 100% { opacity: 0; transform: translate3d(-118vw, 60vh, 0) rotate(-27deg); }
+}
+
+/* ---------- Trajectoire ---------- */
+.mx-traj { position: relative; background: #2b0710; color: var(--creme); }
+.mx-traj__pin { position: relative; padding: calc(var(--bar-h) + 3.2rem) var(--gut) 3rem; display: grid; gap: 2.4rem; }
+.mx-traj__field { display: contents; }
+.mx-traj__cv { display: none; }
+.mx-traj__head { display: grid; gap: .9rem; max-width: 34rem; }
+.mx-traj .eyebrow { color: var(--or-clair); }
+.mx-traj .h2 em { color: var(--or-clair); }
+.mx-traj__lead { color: rgba(243, 232, 215, .72); max-width: 26rem; }
+.mx-traj__hint { display: none; }
+.mx-st { margin: 0; display: grid; gap: .9rem; justify-items: start; filter: drop-shadow(0 1.4rem 1.8rem rgba(0, 0, 0, .45)); }
+.mx-st__img { display: block; overflow: hidden; width: 100%; background: #3A0B15; }
+.mx-st__img img { width: 100%; height: 100%; object-fit: cover; }
+.mx-st figcaption { font-family: var(--f-display); font-style: italic; font-size: 1.45rem; line-height: 1.1; color: var(--creme); }
+.mx-st figcaption i { display: inline-block; margin-right: .7rem; font-style: normal; font-size: .72rem; letter-spacing: .22em; color: var(--or-clair); vertical-align: .25em; }
+.mx-st--1 .mx-st__img { border-radius: 50%; aspect-ratio: 1; }
+.mx-st--2 .mx-st__img { border-radius: 999px 999px 0 0; aspect-ratio: .8; }
+.mx-st--3 .mx-st__img { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); aspect-ratio: 1; }
+.mx-st--4 .mx-st__img { padding: .5rem; background: var(--creme-clair); aspect-ratio: .92; rotate: 3deg; }
+.mx-st--4 .mx-st__img img { object-position: center; }
+.mx-st--4 figcaption { margin-top: .4rem; }
+
+/* Version vivante (défilement piloté) : réservée aux écrans larges, sans mouvement réduit */
+.mx-traj.is-live { height: 380vh; }
+.mx-traj.is-live .mx-traj__pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; }
+.mx-traj.is-live .mx-traj__field { display: block; position: absolute; inset: var(--bar-h) 0 0 0; }
+.mx-traj.is-live .mx-traj__cv { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.mx-traj.is-live .mx-traj__pin::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 60% at 72% 44%, rgba(179, 36, 63, .32), transparent 70%), radial-gradient(40% 50% at 18% 80%, rgba(155, 44, 107, .22), transparent 70%), linear-gradient(160deg, #240509, #4a0d1b 55%, #5c1020); }
+.mx-traj.is-live .mx-traj__head { position: absolute; z-index: 3; left: var(--gut); top: 2.4rem; width: min(27vw, 24rem); }
+.mx-traj.is-live .mx-traj__head .h2 { font-size: clamp(1.9rem, 2.8vw, 3rem); }
+.mx-traj.is-live .mx-st { position: absolute; z-index: 2; width: var(--w, clamp(9rem, 16vw, 15rem)); left: var(--x); top: var(--y); opacity: 0; transform: translate3d(0, 2.4rem, 0) scale(.86); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+.mx-traj.is-live .mx-st.is-on { opacity: 1; transform: none; }
+.mx-traj.is-live .mx-st--1 { --x: 6%; --y: 47%; --w: clamp(8rem, 14vw, 13rem); }
+.mx-traj.is-live .mx-st--2 { --x: 30%; --y: 52%; --w: clamp(8rem, 14vw, 13rem); }
+.mx-traj.is-live .mx-st--3 { --x: 52%; --y: 7%; --w: clamp(9rem, 16vw, 15rem); }
+.mx-traj.is-live .mx-st--4 { --x: 78%; --y: 50%; --w: clamp(9rem, 15vw, 14rem); }
+.mx-traj.is-live .mx-traj__hint { display: block; position: absolute; z-index: 3; left: 50%; bottom: 1.2rem; translate: -50% 0; color: rgba(243, 232, 215, .55); letter-spacing: .2em; text-transform: uppercase; font-size: .66rem; transition: opacity .6s; }
+.mx-traj.is-live.is-late .mx-traj__hint { opacity: 0; }
+.mx-traj:not(.is-live) .mx-traj__pin { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.mx-traj:not(.is-live) .mx-traj__head { grid-column: 1 / -1; }
+.mx-traj:not(.is-live) .mx-st { padding: 0 .4rem; }
+.mx-traj:not(.is-live) .mx-st--4 { margin-top: 1rem; }
+
+/* ---------- Trois gestes ---------- */
+.mx-gest { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.4rem, 6vw, 6rem); align-items: center; padding: clamp(5rem, 10vw, 9rem) max(var(--gut), calc((100% - 84rem) / 2)); background: var(--creme); color: var(--encre); overflow: hidden; }
+.mx-gest .eyebrow { color: var(--or-sombre); }
+.mx-gest .h2 em { color: var(--rubis); }
+.mx-gest__art { position: relative; justify-self: center; width: min(100%, 31rem); aspect-ratio: 1; }
+.mx-gest__disc { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; box-shadow: 0 2.4rem 4rem -1.6rem rgba(58, 11, 21, .6); outline: 1px solid var(--or); outline-offset: .55rem; }
+.mx-gest__disc img { width: 100%; height: 100%; object-fit: cover; --sc: 1.12; }
+.mx-gest__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--rubis); }
+.mx-gest__ring text { font: italic 500 17px var(--f-display); letter-spacing: .24em; fill: currentColor; }
+.mx-gest__rot { transform-origin: 200px 200px; }
+.js .mx-gest__rot { animation: mxSpin 120s linear infinite reverse; }
+.mx-gest__text { display: grid; gap: 1.4rem; }
+.mx-gest__list { display: grid; gap: 0; list-style: none; padding: 0; margin: .6rem 0 0; border-top: 1px solid rgba(184, 137, 74, .5); }
+.mx-gest__list li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(184, 137, 74, .5); }
+.mx-gest__list b { font-family: var(--f-display); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--or); }
+.mx-gest__list h3 { margin-bottom: .4rem; }
+.mx-gest__list p { color: var(--encre-douce); max-width: 34rem; }
+
+/* ---------- Pose sur l'eau ---------- */
+.mx-water { position: relative; isolation: isolate; min-height: clamp(30rem, 78vh, 46rem); display: grid; align-items: center; padding: 5rem var(--gut); overflow: hidden; background: #2b0710; color: var(--creme); }
+.mx-water__img { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.mx-water__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; --sc: 1.14; filter: saturate(1.08); }
+.mx-water::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(36, 5, 9, .94) 0%, rgba(36, 5, 9, .62) 38%, rgba(36, 5, 9, .06) 70%), linear-gradient(to top, rgba(36, 5, 9, .5), transparent 35%); }
+.mx-water__rings { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.mx-water__rings i { position: absolute; left: 50%; top: 79%; width: min(46rem, 78vw); aspect-ratio: 6; border: 1px solid rgba(243, 214, 160, .55); border-radius: 50%; translate: -50% -50%; opacity: 0; scale: .15; }
+.js .mx-water__rings i { animation: mxRing 7s cubic-bezier(.2, .6, .3, 1) infinite; }
+.js .mx-water__rings i:nth-child(2) { animation-delay: 2.3s; } .js .mx-water__rings i:nth-child(3) { animation-delay: 4.6s; }
+@keyframes mxRing { 0% { opacity: 0; scale: .15; } 12% { opacity: .85; } 100% { opacity: 0; scale: 1.25; } }
+.mx-water__copy { display: grid; gap: 1.1rem; max-width: 29rem; }
+.mx-water .eyebrow { color: var(--or-clair); } .mx-water .h2 em { color: var(--or-clair); }
+.mx-water__copy p:last-child { color: rgba(243, 232, 215, .82); }
+
+/* ---------- Atelier du geste ---------- */
+.mx-atelier { display: grid; gap: 2.4rem; padding: clamp(5rem, 10vw, 9rem) max(var(--gut), calc((100% - 84rem) / 2)); background: var(--creme); color: var(--encre); }
+.mx-atelier .eyebrow { color: var(--or-sombre); } .mx-atelier .h2 em { color: var(--rubis); }
+.mx-atelier__head { display: grid; gap: 1rem; max-width: 40rem; }
+.mx-atelier__board { position: relative; border: 1px solid var(--or); outline: 1px solid rgba(184, 137, 74, .45); outline-offset: .55rem; background: radial-gradient(70% 90% at 50% 40%, #4b0f1d, #2b0710); box-shadow: 0 2.4rem 4rem -1.8rem rgba(58, 11, 21, .65); }
+.mx-atelier__cv { display: block; width: 100%; height: clamp(18rem, 44vw, 31rem); cursor: crosshair; touch-action: none; }
+.mx-atelier__ph { position: absolute; left: 50%; top: 46%; translate: -50% -50%; margin: 0; font-family: var(--f-display); font-style: italic; font-size: clamp(2rem, 5vw, 4.4rem); color: rgba(216, 186, 124, .32); pointer-events: none; transition: opacity .6s; letter-spacing: .02em; }
+.mx-atelier__board.is-used .mx-atelier__ph { opacity: 0; }
+.mx-atelier__ui { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.4rem; padding: .9rem 1rem; border-top: 1px solid rgba(184, 137, 74, .5); background: rgba(36, 5, 9, .65); }
+.mx-atelier__sw { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mx-atelier__sw button { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .85rem .5rem .6rem; border: 1px solid rgba(216, 186, 124, .4); color: var(--creme); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; transition: background .3s, border-color .3s; }
+.mx-atelier__sw button i { width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(243, 232, 215, .6); }
+.mx-atelier__sw button:hover { border-color: var(--or-clair); }
+.mx-atelier__sw button.is-on { background: rgba(216, 186, 124, .18); border-color: var(--or-clair); }
+.mx-atelier__clear { padding: .5rem 1rem; border: 1px solid rgba(216, 186, 124, .4); color: var(--or-clair); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; transition: background .3s; }
+.mx-atelier__clear:hover { background: rgba(216, 186, 124, .14); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 899.98px) {
+  .mx-stage { grid-column: 1; grid-row: 1; }
+  .mx-ring { width: min(34rem, 128vw); }
+  .mx-gest { grid-template-columns: minmax(0, 1fr); }
+  .mx-gest__art { width: min(78vw, 24rem); }
+  .mx-water::after { background: linear-gradient(to top, rgba(36, 5, 9, .94) 8%, rgba(36, 5, 9, .35) 62%, rgba(36, 5, 9, .1)); }
+  .mx-water { align-items: end; }
+  .mx-water__rings i { top: 44%; }
+  .mx-traj:not(.is-live) .mx-st--4 .mx-st__img { rotate: 2deg; }
+}
+@media (max-width: 520px) {
+  .mx-traj:not(.is-live) .mx-traj__pin { gap: 1.6rem 1rem; }
+  .mx-st figcaption { font-size: 1.2rem; }
+  .mx-atelier__sw button span { display: none; }
+  .mx-atelier__sw button { padding: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-ring__t, .mx-gest__rot, .mx-comets i, .mx-water__rings i { animation: none !important; }
+  .mx-comets { display: none; }
+}
